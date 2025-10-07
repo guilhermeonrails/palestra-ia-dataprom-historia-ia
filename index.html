@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha do Tempo da IA</title>
+    <!-- Carrega Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração do Tailwind para usar a fonte Inter e cores customizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ia-blue': '#1089FF',
+                        'ia-dark': '#0f172a', /* Fundo principal escuro */
+                        'ia-light': '#f1f5f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos CSS personalizados para a linha do tempo */
+        .timeline-container {
+            position: relative;
+        }
+
+        /* Linha central da linha do tempo (vertical em mobile) */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 1rem; /* Posição à esquerda para mobile */
+            width: 4px;
+            height: 100%;
+            background-color: #334155; /* Cor da linha escura */
+            z-index: 10;
+        }
+
+        /* Ajuste para desktop: linha central horizontal */
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+                transform: translateX(-50%);
+                width: 4px;
+            }
+        }
+
+        /* Ponto do evento */
+        .timeline-item-dot {
+            position: absolute;
+            top: 0;
+            left: 1rem;
+            width: 24px;
+            height: 24px;
+            background-color: #1089FF; /* Cor principal da IA */
+            border: 4px solid #0f172a; /* Borda da cor do fundo principal */
+            border-radius: 50%;
+            z-index: 20;
+            transform: translateX(-50%); /* Ajuste para centralizar no mobile */
+        }
+
+        @media (min-width: 768px) {
+            .timeline-item-dot {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Estilo para garantir que o texto do item não colida com o ponto no mobile */
+        .timeline-content-wrapper {
+            padding-left: 2.5rem; /* Espaço para o ponto e a linha no mobile */
+        }
+
+        @media (min-width: 768px) {
+            /* Ajusta o padding e a largura dos cards no desktop para layout alternado */
+            .timeline-item:nth-child(odd) .timeline-content-wrapper {
+                margin-right: calc(50% + 20px);
+                padding-left: 0;
+                padding-right: 2rem;
+            }
+            .timeline-item:nth-child(even) .timeline-content-wrapper {
+                margin-left: calc(50% + 20px);
+                padding-right: 0;
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ia-dark text-gray-200 font-sans min-h-screen p-4 md:p-8">
+
+    <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-ia-blue mb-2">Linha do Tempo da Evolução da IA</h1>
+        <p class="text-xl text-gray-400">Prof. Guilherme Lima</p>
+    </header>
+
+    <div class="timeline-container max-w-6xl mx-auto">
+
+        <!-- Item 1: 1940s-1950s - Nascimento dos Conceitos -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot"></div>
+            <div class="timeline-content-wrapper">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-ia-blue mb-1">1940s-1950s</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Conceitos Fundamentais e o Teste de Turing</h3>
+                    <p class="text-gray-300">O matemático **Alan Turing** propõe o "Jogo da Imitação" (agora conhecido como **Teste de Turing**), estabelecendo o critério para definir a inteligência de uma máquina. Surgem as primeiras redes neurais artificiais e modelos de computação.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2: 1956 - O Evento Oficial -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot"></div>
+            <div class="timeline-content-wrapper">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-ia-blue mb-1">1956</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Conferência de Dartmouth (Nascimento da IA)</h3>
+                    <p class="text-gray-300">A famosa conferência de verão em Dartmouth College, organizada por **John McCarthy** (que cunhou o termo **"Inteligência Artificial"**), Marvin Minsky, Nathaniel Rochester e Claude Shannon. Este evento é amplamente considerado o marco de nascimento oficial da IA como campo de estudo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 3: 1970s - O Primeiro Inverno -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot bg-red-500"></div> <!-- Ponto vermelho para 'Inverno' -->
+            <div class="timeline-content-wrapper">
+                <div class="bg-red-950 p-6 rounded-xl shadow-lg border-l-4 border-red-600 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-red-400 mb-1">1974 - 1980</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">O Primeiro "Inverno" da IA</h3>
+                    <p class="text-gray-300">A falta de progresso em cumprir as altas expectativas e a crítica de relatórios (como o Relatório Lighthill) levam a cortes drásticos no financiamento de pesquisas, especialmente nos EUA e Reino Unido. A pesquisa foca em problemas limitados.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 4: 1980s - Sistemas Especialistas -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot"></div>
+            <div class="timeline-content-wrapper">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-ia-blue mb-1">1980s</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Ascensão dos Sistemas Especialistas</h3>
+                    <p class="text-gray-300">A IA experimenta um boom comercial com sistemas especializados que emulavam o conhecimento e as habilidades de um especialista humano em um domínio restrito (por exemplo, diagnóstico médico, configuração de computadores). Empresas investem milhões em sistemas como o R1/XCON.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 5: 1990s - O Segundo Inverno -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot bg-red-500"></div> <!-- Ponto vermelho para 'Inverno' -->
+            <div class="timeline-content-wrapper">
+                <div class="bg-red-950 p-6 rounded-xl shadow-lg border-l-4 border-red-600 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-red-400 mb-1">1987 - 1993</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">O Segundo "Inverno" da IA</h3>
+                    <p class="text-gray-300">O mercado de hardware dedicado para Sistemas Especialistas desmorona e os sistemas se mostram difíceis de manter e escalonar. A atenção volta-se para áreas como Machine Learning e o desenvolvimento de algoritmos estatísticos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 6: 2000s-2010s - O Renascimento do Machine Learning -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot"></div>
+            <div class="timeline-content-wrapper">
+                <div class="bg-gray-800 rounded-xl shadow-lg p-6 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-ia-blue mb-1">2000s-2010s</h2>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Big Data, Poder de Cômputo e Deep Learning</h3>
+                    <p class="text-gray-300">A combinação de vastos conjuntos de dados (Big Data), o aumento do poder de processamento (GPUs) e novas técnicas de treinamento de redes neurais profundas (Deep Learning) impulsiona avanços em reconhecimento de fala e imagem. Em 1997, o Deep Blue da IBM vence o campeão mundial de xadrez Garry Kasparov.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 7: 2021-Presente - IA Generativa -->
+        <div class="timeline-item mb-12 relative pb-8">
+            <div class="timeline-item-dot bg-green-500"></div> <!-- Ponto verde para a era atual -->
+            <div class="timeline-content-wrapper">
+                <div class="bg-green-950 p-6 rounded-xl shadow-lg border-l-4 border-green-600 hover:shadow-xl transition duration-300">
+                    <h2 class="text-lg font-bold text-green-400 mb-1">2021 - Presente</h2>
+                    <h3 class="text-3xl font-extrabold text-white mb-3">A Era da IA Generativa e Modelos de Linguagem (LLMs)</h3>
+                    <p class="text-gray-300">O surgimento de modelos de transformadores (como os da série GPT) e grandes modelos de linguagem (LLMs) revoluciona a forma como interagimos com a IA, permitindo a criação de texto, código, imagens e áudio de forma convincente e em larga escala. O foco se volta para a aplicação generalizada e a ética da IA.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="text-center mt-12 pt-8 border-t border-gray-700 text-gray-400">
+        <p>DATAPROM - História da IA | Prof. Guilherme Lima</p>
+    </footer>
+
+</body>
+</html>
